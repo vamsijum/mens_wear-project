@@ -3,7 +3,7 @@ __pycache__/
 .env
 instance/*
 !instance/stylesphere.db
-app/static/uploads/products/*
-!app/static/uploads/products/.gitkeep
+# Product & category images are seed content and must be committed
+# (only ignore ad-hoc user uploads at runtime if needed)
 .venv/
 venv/

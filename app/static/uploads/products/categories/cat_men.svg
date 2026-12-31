@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#232f3d"/><stop offset="1" stop-color="#4a5a68"/></linearGradient></defs>
+<rect width="800" height="1000" fill="url(#bg)"/>
+<ellipse cx="400" cy="640" rx="260" ry="26" fill="#000000" opacity=".18"/>
+
+<path d="M310 225 L378 192 Q400 185 422 192 L490 225 L538 268 L502 340 L470 318 L470 600 L330 600 L330 318 L298 340 L262 268 Z" fill="#1f2a44"/>
+<path d="M378 192 L400 250 L422 192 L412 184 L400 212 L388 184 Z" fill="#131a2a"/>
+<line x1="400" y1="255" x2="400" y2="600" stroke="#131a2a" stroke-width="5"/>
+<circle cx="400" cy="300" r="6" fill="#29385b"/><circle cx="400" cy="340" r="6" fill="#29385b"/><circle cx="400" cy="380" r="6" fill="#29385b"/>
+<circle cx="400" cy="420" r="6" fill="#29385b"/><circle cx="400" cy="460" r="6" fill="#29385b"/><circle cx="400" cy="500" r="6" fill="#29385b"/>
+<path d="M330 318 L330 600 M470 318 L470 600" stroke="#131a2a" stroke-width="4" opacity=".3"/>
+<text x="400" y="880" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#ffffff" opacity=".8" letter-spacing="10">MEN</text>
+<text x="400" y="920" text-anchor="middle" font-family="Arial" font-size="18" fill="#ffffff" opacity=".45" letter-spacing="8">STYLESPHERE</text>
+</svg>

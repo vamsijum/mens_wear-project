@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2135"/><stop offset="1" stop-color="#4d3f5c"/></linearGradient></defs>
+<rect width="800" height="1000" fill="url(#bg)"/>
+<ellipse cx="400" cy="640" rx="260" ry="26" fill="#000000" opacity=".18"/>
+
+<path d="M300 220 L370 188 Q400 180 430 188 L500 220 L556 268 L508 342 L472 316 L472 600 L328 600 L328 316 L292 342 L244 268 Z" fill="#1f2a44"/>
+<path d="M372 186 L400 236 L428 186 L414 176 L400 206 L386 176 Z" fill="#131a2a"/>
+<rect x="392" y="250" width="16" height="60" fill="#131a2a"/>
+<circle cx="400" cy="270" r="5" fill="#29385b"/><circle cx="400" cy="295" r="5" fill="#29385b"/>
+<path d="M300 220 L340 240 M500 220 L460 240" stroke="#131a2a" stroke-width="6" opacity=".4"/>
+<text x="400" y="880" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#ffffff" opacity=".8" letter-spacing="10">STRIPED POLO T</text>
+<text x="400" y="920" text-anchor="middle" font-family="Arial" font-size="18" fill="#ffffff" opacity=".45" letter-spacing="8">STYLESPHERE</text>
+</svg>

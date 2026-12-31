@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a1a1c"/><stop offset="1" stop-color="#3a352c"/></linearGradient></defs>
+<rect width="800" height="1000" fill="url(#bg)"/>
+<ellipse cx="400" cy="640" rx="260" ry="26" fill="#000000" opacity=".18"/>
+
+<path d="M280 430 Q280 300 400 300 Q520 300 520 430 Z" fill="#1c1c1e"/>
+<path d="M400 300 Q520 300 520 430 L480 430 Q490 340 400 340 Q310 340 320 430 Z" fill="#111112" opacity=".5"/>
+<path d="M255 430 Q400 400 545 430 L560 470 Q400 445 240 470 Z" fill="#111112"/>
+<circle cx="400" cy="305" r="14" fill="#111112"/>
+<text x="400" y="880" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#ffffff" opacity=".8" letter-spacing="10">TEST CAP</text>
+<text x="400" y="920" text-anchor="middle" font-family="Arial" font-size="18" fill="#ffffff" opacity=".45" letter-spacing="8">STYLESPHERE</text>
+</svg>
