@@ -1,0 +1,59 @@
+{% extends "admin/base.html" %}
+{% block title %}Inventory{% endblock %}
+{% block heading %}Inventory Management{% endblock %}
+{% block content %}
+<form class="d-flex gap-2 mb-4" method="get">
+  <input type="text" name="q" class="form-control form-control-sm" placeholder="Search product..." value="{{ q }}" style="width:220px;">
+  <div class="form-check mt-1"><input class="form-check-input" type="checkbox" name="low" value="1" id="low" {% if low_only %}checked{% endif %}><label class="form-check-label small" for="low">Low stock only</label></div>
+  <button class="btn btn-dark-ss btn-sm-ss">Filter</button>
+</form>
+
+<div class="panel">
+  <h6>Stock Levels</h6>
+  <div class="table-responsive">
+    <table class="table-admin">
+      <thead><tr><th>Product</th><th>Category</th><th>Current Stock</th><th>Threshold</th><th>Adjust</th></tr></thead>
+      <tbody>
+      {% for row in products %}
+      {% set p = row.product %}
+      <tr class="{% if row.low %}table-warning{% endif %}">
+        <td><div class="d-flex align-items-center gap-2"><img class="thumb-sm" src="{{ url_for('static', filename='uploads/products/' + p.image) if p.image else url_for('static', filename='img/placeholder.svg') }}"><strong>{{ p.name }}</strong></div></td>
+        <td>{{ p.category.name }}</td>
+        <td><span class="badge {% if p.stock == 0 %}bg-danger{% elif row.low %}bg-warning text-dark{% else %}bg-success{% endif %}">{{ p.stock }}</span></td>
+        <td>{{ row.inv.low_stock_threshold if row.inv else 5 }}</td>
+        <td>
+          <form method="post" action="{{ url_for('admin.inventory_adjust', product_id=p.id) }}" class="d-flex gap-1">
+            <input type="hidden" name="q" value="{{ q }}">
+            <input type="number" name="quantity" class="form-control form-control-sm" style="width:80px;" min="0" value="{{ p.stock }}" required>
+            <input type="text" name="note" class="form-control form-control-sm" placeholder="Note" style="width:130px;">
+            <button class="btn btn-dark-ss btn-sm-ss">Set</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}<tr><td colspan="5" class="text-muted text-center py-4">No products.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="panel">
+  <h6>Recent Stock Transactions</h6>
+  <div class="table-responsive">
+    <table class="table-admin">
+      <thead><tr><th>Date</th><th>Product</th><th>Change</th><th>Reason</th><th>Reference</th><th>Note</th></tr></thead>
+      <tbody>
+      {% for t in transactions %}
+      <tr>
+        <td>{{ t.created_at.strftime('%d %b %Y %H:%M') }}</td>
+        <td>{{ t.product.name }}</td>
+        <td class="fw-semibold {% if t.change > 0 %}text-success{% else %}text-danger{% endif %}">{{ '%+d'|format(t.change) }}</td>
+        <td>{{ t.reason }}</td>
+        <td>{{ t.reference or '—' }}</td>
+        <td class="small text-muted">{{ t.note or '—' }}</td>
+      </tr>
+      {% else %}<tr><td colspan="6" class="text-muted text-center py-3">No transactions yet.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "admin/base.html" %}
+{% block title %}Order {{ order.order_number }}{% endblock %}
+{% block heading %}Order {{ order.order_number }}{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="panel">
+      <h6>Items</h6>
+      <div class="table-responsive">
+        <table class="table-admin">
+          <thead><tr><th>Product</th><th>Size</th><th>Colour</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead>
+          <tbody>
+          {% for i in order.items %}
+          <tr>
+            <td><div class="d-flex align-items-center gap-2"><img class="thumb-sm" src="{{ url_for('static', filename='uploads/products/' + i.image) if i.image else url_for('static', filename='img/placeholder.svg') }}"><span>{{ i.product_name }}</span></div></td>
+            <td>{{ i.size }}</td><td>{{ i.colour }}</td><td>{{ i.quantity }}</td>
+            <td>{{ i.price | money }}</td><td>{{ (i.price * i.quantity) | money }}</td>
+          </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="row justify-content-end">
+        <div class="col-md-4">
+          <div class="summary-row" style="display:flex;justify-content:space-between;padding:.3rem 0;"><span>Subtotal</span><span>{{ order.subtotal | money }}</span></div>
+          <div class="summary-row" style="display:flex;justify-content:space-between;padding:.3rem 0;"><span>Shipping</span><span>{{ order.shipping | money }}</span></div>
+          <div class="summary-row" style="display:flex;justify-content:space-between;padding:.3rem 0;"><span>Tax</span><span>{{ order.tax | money }}</span></div>
+          <div class="summary-row" style="display:flex;justify-content:space-between;padding:.4rem 0;font-weight:700;"><span>Total</span><span>{{ order.total | money }}</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="panel">
+      <h6>Customer &amp; Shipping</h6>
+      <p class="small mb-1"><strong>{{ order.customer.full_name }}</strong></p>
+      <p class="small text-muted">{{ order.customer.user.email }}<br>Ph: {{ order.shipping_phone }}<br>{{ order.shipping_address }}<br>{{ order.shipping_city }}</p>
+      <hr>
+      <p class="small mb-1"><strong>Payment:</strong> {{ order.payment_method }} — {{ order.payment_status }}</p>
+      <p class="small mb-0"><strong>Placed:</strong> {{ order.created_at.strftime('%d %B %Y, %I:%M %p') }}</p>
+    </div>
+    <div class="panel">
+      <h6>Update Status</h6>
+      <form method="post" action="{{ url_for('admin.order_status', order_number=order.order_number) }}">
+        <select name="status" class="form-select mb-3">
+          {% for s in statuses %}<option value="{{ s }}" {% if order.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+        </select>
+        <button class="btn btn-dark-ss w-100">Update Status</button>
+      </form>
+      {% if order.status != 'Cancelled' %}
+      <p class="small text-muted mt-2 mb-0"><i class="bi bi-info-circle"></i> Cancelling restores stock automatically.</p>
+      {% endif %}
+      <a href="{{ url_for('cart.invoice', order_number=order.order_number) }}" target="_blank" class="btn btn-outline-ss w-100 mt-2"><i class="bi bi-printer"></i> View Invoice</a>
+      <a href="{{ url_for('admin.orders') }}" class="btn btn-link btn-sm w-100 mt-2">← Back to Orders</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

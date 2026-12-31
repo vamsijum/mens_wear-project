@@ -1,0 +1,85 @@
+/* ============ StyleSphere Admin ============ */
+:root {
+  --adm-bg: #f4f2ee;
+  --adm-sidebar: #141414;
+  --adm-accent: #b08d57;
+}
+body.admin-body { background: var(--adm-bg); font-family: "Segoe UI", Arial, sans-serif; }
+
+.admin-sidebar {
+  position: fixed; top: 0; left: 0; bottom: 0; width: 250px;
+  background: var(--adm-sidebar); color: #fff; padding: 1.4rem 0; z-index: 1040;
+  overflow-y: auto;
+}
+.admin-sidebar .brand { font-size: 1.4rem; font-weight: 700; padding: 0 1.4rem 1.4rem; border-bottom: 1px solid #2a2a2a; margin-bottom: 1rem; text-decoration: none; color: #fff; }
+.admin-sidebar .brand span { color: var(--adm-accent); }
+.admin-sidebar .nav-link {
+  color: #b9b2a8; padding: .65rem 1.4rem; font-size: .9rem; display: flex; align-items: center; gap: .7rem;
+  text-decoration: none; border-left: 3px solid transparent; transition: all .2s;
+}
+.admin-sidebar .nav-link i { font-size: 1rem; width: 20px; text-align: center; }
+.admin-sidebar .nav-link:hover { color: #fff; background: rgba(255,255,255,.05); }
+.admin-sidebar .nav-link.active { color: #fff; background: rgba(176,141,87,.15); border-left-color: var(--adm-accent); }
+.admin-sidebar .nav-section { font-size: .68rem; text-transform: uppercase; letter-spacing: .12em; color: #6b655c; padding: 1rem 1.4rem .4rem; }
+
+.admin-main { margin-left: 250px; min-height: 100vh; }
+.admin-topbar {
+  background: #fff; border-bottom: 1px solid #e8e4de; padding: .9rem 2rem;
+  display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1030;
+}
+.admin-topbar h4 { margin: 0; font-size: 1.3rem; }
+.admin-content { padding: 2rem; }
+
+.stat-card {
+  background: #fff; border-radius: 14px; padding: 1.4rem 1.5rem;
+  border: 1px solid #ece8e1; display: flex; align-items: center; gap: 1rem;
+  transition: transform .2s, box-shadow .2s;
+}
+.stat-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,.07); }
+.stat-card .icon-box {
+  width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center;
+  justify-content: center; font-size: 1.4rem; color: #fff; flex-shrink: 0;
+}
+.stat-card .stat-value { font-size: 1.55rem; font-weight: 700; line-height: 1.1; }
+.stat-card .stat-label { font-size: .78rem; color: #7a746c; text-transform: uppercase; letter-spacing: .06em; }
+
+.panel { background: #fff; border-radius: 14px; border: 1px solid #ece8e1; padding: 1.4rem; margin-bottom: 1.5rem; }
+.panel h6 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: #7a746c; margin-bottom: 1rem; }
+
+.table-admin { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.table-admin th { font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; color: #7a746c; border-bottom: 2px solid #ece8e1; padding: .6rem .75rem; text-align: left; }
+.table-admin td { padding: .7rem .75rem; border-bottom: 1px solid #f1ede6; vertical-align: middle; }
+.table-admin tr:hover td { background: #faf8f4; }
+.thumb-sm { width: 42px; height: 54px; object-fit: cover; border-radius: 6px; }
+
+.btn-sm-ss { font-size: .78rem; padding: .35rem .8rem; border-radius: 8px; }
+.btn-dark-ss { background: #141414; color: #fff; border: none; }
+.btn-dark-ss:hover { background: var(--adm-accent); color: #fff; }
+.btn-outline-ss { border: 1px solid #d8d2c8; background: #fff; color: #333; }
+.btn-outline-ss:hover { background: #141414; color: #fff; border-color: #141414; }
+.btn-danger-ss { background: #a71d2a; color: #fff; border: none; }
+.btn-danger-ss:hover { background: #7d1620; color: #fff; }
+.btn-success-ss { background: #2e7d32; color: #fff; border: none; }
+.btn-success-ss:hover { background: #256528; color: #fff; }
+
+.sidebar-toggle { display: none; }
+@media (max-width: 991px) {
+  .admin-sidebar { transform: translateX(-100%); transition: transform .3s; }
+  .admin-sidebar.show { transform: translateX(0); }
+  .admin-main { margin-left: 0; }
+  .sidebar-toggle { display: inline-block; }
+  .admin-content { padding: 1rem; }
+}
+
+/* Product form */
+.form-section { border-top: 1px solid #ece8e1; padding-top: 1.2rem; margin-top: 1.2rem; }
+.form-section h6 { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: #7a746c; }
+.check-grid label { font-weight: 500; font-size: .9rem; }
+.gallery-grid img { width: 110px; height: 140px; object-fit: cover; border-radius: 8px; margin: .3rem; }
+
+/* Charts */
+.chart-box { position: relative; height: 300px; }
+.chart-box-sm { position: relative; height: 260px; }
+
+/* Invoice */
+.invoice-wrap { max-width: 800px; margin: auto; background: #fff; padding: 2.5rem; border: 1px solid #ece8e1; border-radius: 14px; }

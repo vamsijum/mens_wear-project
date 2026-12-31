@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Wishlist{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <h2 class="section-title mb-4">My Wishlist</h2>
+  {% if items %}
+  <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4">
+    {% from "partials/_macros.html" import product_card with context %}
+    {% for w in items %}{{ product_card(w.product) }}{% endfor %}
+  </div>
+  <div class="mt-4">
+    {% for w in items %}
+    <form method="post" action="{{ url_for('cart.remove_wishlist', item_id=w.id) }}" class="d-inline">
+      <button class="btn btn-sm btn-outline-danger">Remove {{ w.product.name }}</button>
+    </form>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state"><i class="bi bi-heart"></i><h4>Your wishlist is empty</h4><p>Tap the heart icon on products you love.</p><a href="{{ url_for('shop.shop') }}" class="btn btn-ss">Browse Products</a></div>
+  {% endif %}
+</div>
+{% endblock %}

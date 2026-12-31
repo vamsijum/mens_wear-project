@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <h2 class="section-title mb-4">Checkout</h2>
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="panel" style="background:#fff;border:1px solid var(--ss-border);border-radius:14px;padding:1.6rem;">
+        <h6 class="text-uppercase text-muted mb-3">Shipping Details</h6>
+        <form method="post">
+          <div class="row g-3 mb-3">
+            <div class="col-md-6"><label class="form-label">Full Name</label><input name="shipping_name" class="form-control" value="{{ customer.full_name }}" required></div>
+            <div class="col-md-6"><label class="form-label">Phone</label><input name="shipping_phone" class="form-control" value="{{ customer.phone or '' }}" required></div>
+          </div>
+          <div class="mb-3"><label class="form-label">Address</label><input name="shipping_address" class="form-control" value="{{ customer.address or '' }}" required></div>
+          <div class="mb-4"><label class="form-label">City</label><input name="shipping_city" class="form-control" value="{{ customer.city or '' }}" required></div>
+
+          <h6 class="text-uppercase text-muted mb-3">Payment Method</h6>
+          <div class="mb-4">
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="radio" name="payment_method" id="pmCod" value="COD" checked>
+              <label class="form-check-label" for="pmCod"><i class="bi bi-cash"></i> Cash on Delivery</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="payment_method" id="pmCard" value="Card">
+              <label class="form-check-label" for="pmCard"><i class="bi bi-credit-card"></i> Credit / Debit Card (demo)</label>
+            </div>
+          </div>
+          <button class="btn btn-ss w-100" style="padding:.8rem;">Place Order — {{ total | money }}</button>
+        </form>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="summary-card">
+        <h5 class="mb-3">Your Order</h5>
+        {% for i in items %}
+        <div class="d-flex justify-content-between align-items-center py-2" style="border-bottom:1px dashed var(--ss-border);">
+          <div class="d-flex gap-2 align-items-center">
+            <img src="{{ url_for('static', filename='uploads/products/' + i.product.image) if i.product.image else url_for('static', filename='img/placeholder.svg') }}" style="width:44px;height:56px;object-fit:cover;border-radius:8px;">
+            <div><div class="small fw-semibold">{{ i.product.name }}</div><div class="small text-muted">Qty {{ i.quantity }}{% if i.size %} · {{ i.size }}{% endif %}{% if i.colour %} · {{ i.colour }}{% endif %}</div></div>
+          </div>
+          <span class="small fw-semibold">{{ (i.product.effective_price * i.quantity) | money }}</span>
+        </div>
+        {% endfor %}
+        <div class="summary-row mt-2"><span>Subtotal</span><span>{{ subtotal | money }}</span></div>
+        <div class="summary-row"><span>Shipping</span><span>{{ 'FREE' if shipping == 0 else shipping | money }}</span></div>
+        <div class="summary-row"><span>Tax (5%)</span><span>{{ tax | money }}</span></div>
+        <div class="summary-row total"><span>Total</span><span>{{ total | money }}</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

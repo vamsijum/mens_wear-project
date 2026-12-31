@@ -1,0 +1,35 @@
+{% extends "admin/base.html" %}
+{% block title %}Orders{% endblock %}
+{% block heading %}Orders{% endblock %}
+{% block content %}
+<form class="d-flex gap-2 mb-4 flex-wrap" method="get">
+  <input type="text" name="q" class="form-control form-control-sm" placeholder="Order # or customer..." value="{{ q }}" style="width:230px;">
+  <select name="status" class="form-select form-select-sm" style="width:160px;">
+    <option value="">All Statuses</option>
+    {% for s in statuses %}<option value="{{ s }}" {% if status==s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+  </select>
+  <button class="btn btn-dark-ss btn-sm-ss">Filter</button>
+</form>
+
+<div class="panel">
+  <div class="table-responsive">
+    <table class="table-admin">
+      <thead><tr><th>Order #</th><th>Customer</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th>Payment</th><th></th></tr></thead>
+      <tbody>
+      {% for o in orders %}
+      <tr>
+        <td><strong>{{ o.order_number }}</strong></td>
+        <td>{{ o.customer.full_name }}<br><small class="text-muted">{{ o.shipping_city }}</small></td>
+        <td>{{ o.created_at.strftime('%d %b %Y') }}</td>
+        <td>{{ o.items.count() }}</td>
+        <td class="fw-semibold">{{ o.total | money }}</td>
+        <td><span class="badge-status status-{{ o.status }}">{{ o.status }}</span></td>
+        <td>{{ o.payment_status }}</td>
+        <td><a href="{{ url_for('admin.order_detail', order_number=o.order_number) }}" class="btn btn-sm btn-outline-ss btn-sm-ss">Manage</a></td>
+      </tr>
+      {% else %}<tr><td colspan="8" class="text-muted text-center py-4">No orders found.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

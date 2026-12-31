@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}About Us{% endblock %}
+{% block content %}
+<div class="hero-section" style="padding:4rem 0;"><div class="container text-center"><h1>About StyleSphere</h1><p>Fashion that fits your world.</p></div></div>
+<div class="container py-5">
+  <div class="row g-5">
+    <div class="col-lg-6">
+      <h2 class="section-title">Our Story</h2>
+      <p class="text-muted">StyleSphere was born from a simple idea — everyone deserves clothing that makes them feel confident. We curate premium collections for men, women and kids, blending timeless elegance with modern trends.</p>
+      <p class="text-muted">Every piece in our catalogue is selected for quality, comfort and style. From everyday essentials to statement pieces, we bring you fashion that lasts.</p>
+    </div>
+    <div class="col-lg-6">
+      <div class="row g-3">
+        <div class="col-6"><div class="stat-card"><div class="icon-box" style="background:#141414;"><i class="bi bi-bag-heart"></i></div><div><div class="stat-value" id="prodCount">—</div><div class="stat-label">Products</div></div></div></div>
+        <div class="col-6"><div class="stat-card"><div class="icon-box" style="background:#b08d57;"><i class="bi bi-people"></i></div><div><div class="stat-value" id="custCount">—</div><div class="stat-label">Happy Customers</div></div></div></div>
+        <div class="col-6"><div class="stat-card"><div class="icon-box" style="background:#2e7d32;"><i class="bi bi-truck"></i></div><div><div class="stat-value">Pan-India</div><div class="stat-label">Shipping</div></div></div></div>
+        <div class="col-6"><div class="stat-card"><div class="icon-box" style="background:#5b2c8a;"><i class="bi bi-arrow-counterclockwise"></i></div><div><div class="stat-value">7 Days</div><div class="stat-label">Easy Returns</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>fetch('{{ url_for("shop.api_stats") }}').then(r=>r.json()).then(d=>{document.getElementById('prodCount').textContent=d.products;document.getElementById('custCount').textContent=d.customers;}).catch(()=>{});</script>
+{% endblock %}

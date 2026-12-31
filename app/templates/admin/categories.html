@@ -1,0 +1,58 @@
+{% extends "admin/base.html" %}
+{% block title %}Categories{% endblock %}
+{% block heading %}Categories{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="panel">
+      <h6>Add New Category</h6>
+      <form method="post" enctype="multipart/form-data">
+        <div class="mb-3"><label class="form-label">Name *</label><input name="name" class="form-control" required placeholder="e.g. Kurtis"></div>
+        <div class="mb-3"><label class="form-label">Description</label><textarea name="description" class="form-control" rows="2"></textarea></div>
+        <div class="mb-3"><label class="form-label">Image</label><input type="file" name="image" class="form-control" accept="image/*"></div>
+        <button class="btn btn-dark-ss w-100">Add Category</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="panel">
+      <h6>All Categories ({{ categories|length }})</h6>
+      <div class="table-responsive">
+        <table class="table-admin">
+          <thead><tr><th>Category</th><th>Products</th><th>Created</th><th>Actions</th></tr></thead>
+          <tbody>
+          {% for c in categories %}
+          <tr>
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                {% if c.image %}<img class="thumb-sm" src="{{ url_for('static', filename='uploads/products/categories/' + c.image) }}" style="width:36px;height:36px;object-fit:cover;border-radius:8px;">{% endif %}
+                <div><strong>{{ c.name }}</strong><br><small class="text-muted">/{{ c.slug }}</small></div>
+              </div>
+            </td>
+            <td>{{ c.products.count() }}</td>
+            <td>{{ c.created_at.strftime('%d %b %Y') }}</td>
+            <td class="text-nowrap">
+              <button class="btn btn-sm btn-outline-ss btn-sm-ss" data-bs-toggle="collapse" data-bs-target="#editCat{{ c.id }}">Edit</button>
+              <form method="post" action="{{ url_for('admin.category_delete', cat_id=c.id) }}" class="d-inline" onsubmit="return confirm('Delete category {{ c.name }}?')">
+                <button class="btn btn-sm btn-danger-ss btn-sm-ss">Delete</button>
+              </form>
+            </td>
+          </tr>
+          <tr class="collapse" id="editCat{{ c.id }}">
+            <td colspan="4" class="bg-light">
+              <form method="post" action="{{ url_for('admin.category_edit', cat_id=c.id) }}" enctype="multipart/form-data" class="d-flex gap-2 align-items-end p-2">
+                <div><label class="form-label small mb-1">Name</label><input name="name" class="form-control form-control-sm" value="{{ c.name }}"></div>
+                <div class="flex-grow-1"><label class="form-label small mb-1">Description</label><input name="description" class="form-control form-control-sm" value="{{ c.description or '' }}"></div>
+                <div><label class="form-label small mb-1">Image</label><input type="file" name="image" class="form-control form-control-sm" accept="image/*"></div>
+                <button class="btn btn-dark-ss btn-sm-ss">Save</button>
+              </form>
+            </td>
+          </tr>
+          {% else %}<tr><td colspan="4" class="text-muted text-center py-4">No categories yet.</td></tr>{% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

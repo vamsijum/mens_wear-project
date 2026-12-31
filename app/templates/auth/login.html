@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h2>Welcome Back</h2>
+    <p class="text-muted mb-4">Sign in to your StyleSphere account</p>
+    <form method="post" action="{{ url_for('auth.login', next=request.args.get('next')) }}">
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" name="email" class="form-control" required autofocus>
+      </div>
+      <div class="mb-4">
+        <label class="form-label">Password</label>
+        <input type="password" name="password" class="form-control" required>
+      </div>
+      <button class="btn btn-ss w-100 mb-3">Sign In</button>
+    </form>
+    <p class="text-center text-muted small mb-0">New to StyleSphere? <a href="{{ url_for('auth.register') }}">Create an account</a></p>
+    <hr>
+    <p class="text-center text-muted small mb-0">Admin? <a href="{{ url_for('auth.login') }}">Use admin login</a> with your admin credentials.</p>
+  </div>
+</div>
+{% endblock %}

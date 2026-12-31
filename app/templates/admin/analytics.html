@@ -1,0 +1,47 @@
+{% extends "admin/base.html" %}
+{% block title %}Analytics{% endblock %}
+{% block heading %}Sales Analytics{% endblock %}
+{% block content %}
+<!-- Export buttons -->
+<div class="d-flex gap-2 mb-4 flex-wrap">
+  <a href="{{ url_for('admin.export_report', type='orders') }}" class="btn btn-outline-ss btn-sm-ss"><i class="bi bi-download"></i> Orders CSV</a>
+  <a href="{{ url_for('admin.export_report', type='products') }}" class="btn btn-outline-ss btn-sm-ss"><i class="bi bi-download"></i> Products CSV</a>
+  <a href="{{ url_for('admin.export_report', type='revenue') }}" class="btn btn-outline-ss btn-sm-ss"><i class="bi bi-download"></i> Revenue CSV</a>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="stat-card"><div><div class="stat-value">₹{{ '{:,.0f}'.format(total_rev) }}</div><div class="stat-label">Total Revenue</div></div></div></div>
+  <div class="col-md-4"><div class="stat-card"><div><div class="stat-value">{{ buyers }}</div><div class="stat-label">Unique Buyers</div></div></div></div>
+  <div class="col-md-4"><div class="stat-card"><div><div class="stat-value">₹{{ '{:,.0f}'.format(aov) }}</div><div class="stat-label">Avg Order Value</div></div></div></div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-lg-6"><div class="panel"><h6>Daily Sales (Last 30 Days)</h6><div class="chart-box-sm"><canvas id="dailyChart"></canvas></div></div></div>
+  <div class="col-lg-6"><div class="panel"><h6>Weekly Sales</h6><div class="chart-box-sm"><canvas id="weeklyChart"></canvas></div></div></div>
+  <div class="col-lg-6"><div class="panel"><h6>Monthly Sales</h6><div class="chart-box-sm"><canvas id="monthlyChart"></canvas></div></div></div>
+  <div class="col-lg-6"><div class="panel"><h6>Category-wise Sales</h6><div class="chart-box-sm"><canvas id="catChart"></canvas></div></div></div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6"><div class="panel"><h6>Best-Selling Products</h6>
+    <table class="table-admin"><thead><tr><th>Product</th><th>Qty Sold</th><th>Revenue</th></tr></thead><tbody>
+    {% for b in best_products %}<tr><td>{{ b.product_name }}</td><td>{{ b.qty }}</td><td>₹{{ '{:,.0f}'.format(b.rev) }}</td></tr>
+    {% else %}<tr><td colspan="3" class="text-muted">No data</td></tr>{% endfor %}
+    </tbody></table></div></div>
+  <div class="col-lg-6"><div class="panel"><h6>Top Customers by Spend</h6>
+    <table class="table-admin"><thead><tr><th>Customer</th><th>Orders</th><th>Spent</th></tr></thead><tbody>
+    {% for c in top_customers %}<tr><td>{{ c.full_name }}</td><td>{{ c.orders }}</td><td>₹{{ '{:,.0f}'.format(c.spent) }}</td></tr>
+    {% else %}<tr><td colspan="3" class="text-muted">No data</td></tr>{% endfor %}
+    </tbody></table></div></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const lineOpts = { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } };
+new Chart(document.getElementById('dailyChart'), { type: 'line', data: { labels: {{ daily|map(attribute='label')|list|tojson }}, datasets: [{ data: {{ daily|map(attribute='revenue')|list|tojson }}, borderColor: '#141414', backgroundColor: 'rgba(20,20,20,.08)', fill: true, tension: .3 }] }, options: lineOpts });
+new Chart(document.getElementById('weeklyChart'), { type: 'line', data: { labels: {{ weekly|map(attribute='label')|list|tojson }}, datasets: [{ data: {{ weekly|map(attribute='revenue')|list|tojson }}, borderColor: '#b08d57', backgroundColor: 'rgba(176,141,87,.1)', fill: true, tension: .3 }] }, options: lineOpts });
+new Chart(document.getElementById('monthlyChart'), { type: 'bar', data: { labels: {{ monthly|map(attribute='label')|list|tojson }}, datasets: [{ data: {{ monthly|map(attribute='revenue')|list|tojson }}, backgroundColor: '#141414' }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } } });
+new Chart(document.getElementById('catChart'), { type: 'doughnut', data: { labels: {{ cat_sales|map(attribute='name')|list|tojson }}, datasets: [{ data: {{ cat_sales|map(attribute='rev')|list|tojson }}, backgroundColor: ['#141414','#b08d57','#5b2c8a','#2e7d32','#1a5276','#a71d2a','#7a746c','#efe9e1'] }] }, options: { responsive: true, maintainAspectRatio: false } });
+</script>
+{% endblock %}

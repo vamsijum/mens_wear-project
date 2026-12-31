@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+  <rect width="600" height="800" fill="#efe9e1"/>
+  <g transform="translate(300,380)">
+    <circle r="120" fill="none" stroke="#b08d57" stroke-width="2" stroke-dasharray="6 6"/>
+    <text text-anchor="middle" dy="20" font-family="Georgia,serif" font-size="72" fill="#b08d57">SS</text>
+  </g>
+  <text x="300" y="740" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="#6b6b6b" letter-spacing="8">STYLESPHERE</text>
+</svg>

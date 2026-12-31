@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}My Orders{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <h2 class="section-title mb-4">My Orders</h2>
+  {% if orders %}
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead><tr><th>Order</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th>Payment</th><th></th></tr></thead>
+      <tbody>
+      {% for o in orders %}
+        <tr>
+          <td><strong>{{ o.order_number }}</strong></td>
+          <td>{{ o.created_at.strftime('%d %b %Y') }}</td>
+          <td>{{ o.items.count() }}</td>
+          <td>{{ o.total | money }}</td>
+          <td><span class="badge-status status-{{ o.status }}">{{ o.status }}</span></td>
+          <td>{{ o.payment_status }}</td>
+          <td><a href="{{ url_for('shop.order_detail', order_number=o.order_number) }}" class="btn btn-sm btn-outline-ss">View</a></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state"><i class="bi bi-receipt"></i><h4>No orders yet</h4><p>When you place an order it will appear here.</p><a href="{{ url_for('shop.shop') }}" class="btn btn-ss">Start Shopping</a></div>
+  {% endif %}
+</div>
+{% endblock %}

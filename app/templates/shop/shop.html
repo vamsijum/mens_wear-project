@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import product_card with context %}
+{% block title %}Shop{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ url_for('shop.home') }}">Home</a></li><li class="breadcrumb-item active">Shop</li></ol></nav>
+  <div class="row g-4">
+    <!-- Filters -->
+    <div class="col-lg-3">
+      <form method="get" action="{{ url_for('shop.shop') }}" class="filter-panel">
+        <h6>Filters</h6>
+        <div class="mb-3">
+          <label class="form-label">Search</label>
+          <input type="text" class="form-control form-control-sm" name="q" value="{{ q }}" placeholder="Product name...">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Category</label>
+          <select class="form-select form-select-sm" name="category">
+            <option value="">All Categories</option>
+            {% for c in categories %}
+            <option value="{{ c.id }}" {% if cat == c.id %}selected{% endif %}>{{ c.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Price Range</label>
+          <div class="d-flex gap-2">
+            <input type="number" class="form-control form-control-sm" name="min_price" placeholder="Min ₹" value="{{ min_price if min_price is not none else '' }}" min="0">
+            <input type="number" class="form-control form-control-sm" name="max_price" placeholder="Max ₹" value="{{ max_price if max_price is not none else '' }}" min="0">
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Size</label>
+          <div>
+            {% for s in ['XS','S','M','L','XL','XXL','Free Size'] %}
+            <label class="size-chip {% if size == s %}active{% endif %}">
+              <input type="radio" name="size" value="{{ s }}" class="d-none" {% if size == s %}checked{% endif %} onchange="this.form.submit()"> {{ s }}
+            </label>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Sort By</label>
+          <select class="form-select form-select-sm" name="sort" onchange="this.form.submit()">
+            <option value="newest" {% if sort=='newest' %}selected{% endif %}>Newest</option>
+            <option value="price_asc" {% if sort=='price_asc' %}selected{% endif %}>Price: Low to High</option>
+            <option value="price_desc" {% if sort=='price_desc' %}selected{% endif %}>Price: High to Low</option>
+            <option value="popular" {% if sort=='popular' %}selected{% endif %}>Most Stocked</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-ss w-100">Apply Filters</button>
+        <a href="{{ url_for('shop.shop') }}" class="btn btn-link btn-sm w-100 mt-2">Clear All</a>
+      </form>
+    </div>
+
+    <!-- Products -->
+    <div class="col-lg-9">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <p class="text-muted mb-0">Showing <strong>{{ products.total }}</strong> products{% if q %} for "{{ q }}"{% endif %}</p>
+      </div>
+      {% if products.items %}
+      <div class="row row-cols-2 row-cols-md-3 g-4">
+        {% for p in products.items %}{{ product_card(p) }}{% endfor %}
+      </div>
+      {% if products.pages > 1 %}
+      <nav class="mt-4"><ul class="pagination justify-content-center">
+        {% for p in products.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+          {% if p %}
+          <li class="page-item {% if p == products.page %}active{% endif %}">
+            <a class="page-link" href="{{ url_for('shop.shop', page=p, q=q, category=cat, min_price=min_price, max_price=max_price, sort=sort, size=size) }}">{{ p }}</a>
+          </li>
+          {% else %}<li class="page-item disabled"><span class="page-link">…</span></li>{% endif %}
+        {% endfor %}
+      </ul></nav>
+      {% endif %}
+      {% else %}
+      <div class="empty-state"><i class="bi bi-search"></i><h5>No products found</h5><p>Try adjusting your filters or search terms.</p></div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
