@@ -16,14 +16,20 @@ class Config:
     DB_PORT = os.environ.get("DB_PORT", "3306")
     DB_NAME = os.environ.get("DB_NAME", "stylesphere")
 
-    SQLALCHEMY_DATABASE_URI = (
-        f"mysql+pymysql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
-        "?charset=utf8mb4"
-    )
-    # For a quick local smoke-test without MySQL you can set DATABASE_URL instead:
-    #   DATABASE_URL=sqlite:///stylesphere.db  (then run init_db.py --sqlite)
-    if os.environ.get("DATABASE_URL"):
-        SQLALCHEMY_DATABASE_URI = os.environ["DATABASE_URL"]
+    # SQLite is the default so the app runs anywhere (Render free tier, etc.)
+    # with zero config. Set DATABASE_URL for SQLite/MySQL, or set DB_HOST etc.
+    # for a MySQL connection.
+    _db_url = os.environ.get("DATABASE_URL")
+    _db_host = os.environ.get("DB_HOST")
+    if _db_url:
+        SQLALCHEMY_DATABASE_URI = _db_url
+    elif _db_host:
+        SQLALCHEMY_DATABASE_URI = (
+            f"mysql+pymysql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
+            "?charset=utf8mb4"
+        )
+    else:
+        SQLALCHEMY_DATABASE_URI = "sqlite:///stylesphere.db"
 
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_ENGINE_OPTIONS = {"pool_pre_ping": True}
